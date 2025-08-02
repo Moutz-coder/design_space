@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>design_space - تصاميم إبداعية تحكي قصتك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+:root {
+    --primary-color: #4f46e5;
+    --secondary-color: #7c3aed;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+    line-height: 1.6;
+    color: #333;
+    direction: rtl;
+    text-align: right;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.nav-desktop {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #6b7280;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.contact-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-whatsapp, .btn-instagram {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.btn-whatsapp {
+    background: #10b981;
+    color: white;
+}
+
+.btn-whatsapp:hover {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+.btn-instagram {
+    background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+    color: white;
+}
+
+.btn-instagram:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(131, 58, 180, 0.3);
+}
+
+.mobile-menu {
+    display: none;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #4f46e5;
+    cursor: pointer;
+}
+
+/* Mobile Navigation */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+}
+
+.mobile-nav.active {
+    transform: translateY(0);
+}
+
+.mobile-nav-content {
+    padding: 2rem;
+    text-align: center;
+}
+
+.mobile-nav-link {
+    display: block;
+    padding: 1rem 0;
+    text-decoration: none;
+    color: #6b7280;
+    font-weight: 500;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.mobile-nav-link:hover {
+    color: #4f46e5;
+}
+
+.mobile-contact-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+    display: flex;
+    align-items: center;
+    padding-top: 80px;
+    color: white;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+    width: fit-content;
+    margin-left: auto;
+}
+
+.hero-badge i {
+    color: #fbbf24;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+}
+
+.gradient-text {
+    background: linear-gradient(45deg, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-tagline {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #fbbf24;
+}
+
+.hero-description {
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: white;
+    color: #4f46e5;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary {
+    border: 2px solid white;
+    color: white;
+    background: transparent;
+}
+
+.btn-secondary:hover {
+    background: white;
+    color: #4f46e5;
+}
+
+/* Hero Visual */
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.design-showcase {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    padding: 2rem;
+    transform: rotate(3deg);
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 10;
+}
+
+.design-showcase:hover {
+    transform: rotate(0deg);
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.color-box {
+    height: 4rem;
+    border-radius: 0.5rem;
+}
+
+.color-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.color-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.color-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.color-4 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.showcase-text {
+    text-align: center;
+}
+
+.showcase-text h3 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.showcase-text p {
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+/* Decorations */
+.decoration {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float 3s ease-in-out infinite;
+}
+
+.decoration-1 {
+    width: 80px;
+    height: 80px;
+    background: rgba(251, 191, 36, 0.3);
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.decoration-2 {
+    width: 60px;
+    height: 60px;
+    background: rgba(245, 158, 11, 0.3);
+    bottom: 20%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.decoration-3 {
+    width: 40px;
+    height: 40px;
+    background: rgba(251, 191, 36, 0.3);
+    top: 50%;
+    right: 5%;
+    animation-delay: 0.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Section Styles */
+.services, .testimonials {
+    padding: 5rem 0;
+    background: #f8fafc;
+}
+
+.portfolio, .contact {
+    padding: 5rem 0;
+    background: white;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #1f2937;
+}
+
+.section-description {
+    font-size: 1.125rem;
+    color: #6b7280;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+/* Services Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.service-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.service-icon {
+    width: 4rem;
+    height: 4rem;
+    background: #4f46e5;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.service-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #1f2937;
+}
+
+.service-card p {
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+}
+
+.service-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.service-price {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #4f46e5;
+}
+
+.btn-service {
+    background: #e0e7ff;
+    color: #4f46e5;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-service:hover {
+    background: #4f46e5;
+    color: white;
+}
+
+/* Portfolio Styles */
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.filter-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 2rem;
+    background: #e5e7eb;
+    color: #6b7280;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #4f46e5;
+    color: white;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.portfolio-item {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.portfolio-item.hidden {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+}
+
+.portfolio-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover .portfolio-image img {
+    transform: scale(1.05);
+}
+
+.portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(79, 70, 229, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    opacity: 1;
+}
+
+.overlay-btn {
+    background: white;
+    color: #4f46e5;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.25rem;
+}
+
+.portfolio-content {
+    padding: 1.5rem;
+}
+
+.portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.portfolio-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.portfolio-category {
+    background: #e0e7ff;
+    color: #4f46e5;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.portfolio-description {
+    color: #6b7280;
+}
+
+/* Testimonials */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.testimonial-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.testimonial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.quote-icon {
+    color: #4f46e5;
+    font-size: 1.5rem;
+}
+
+.stars {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.star {
+    color: #fbbf24;
+    font-size: 0.875rem;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.testimonial-author {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 1rem;
+}
+
+.author-name {
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.author-role {
+    color: #9ca3af;
+    font-size: 0.875rem;
+}
+
+/* Contact Section */
+.contact {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+    color: white;
+}
+
+.contact .section-title {
+    color: white;
+}
+
+.contact .section-description {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.contact-info h3,
+.contact-form h3 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.contact-icon {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-icon i {
+    font-size: 1.25rem;
+}
+
+.contact-text h4 {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.contact-text p {
+    opacity: 0.8;
+}
+
+.why-choose {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+.why-choose h4 {
+    margin-bottom: 1rem;
+}
+
+.why-choose ul {
+    list-style: none;
+}
+
+.why-choose li {
+    padding: 0.25rem 0;
+    opacity: 0.9;
+}
+
+/* Form Styles */
+.contact-form {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    padding: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0.5rem;
+    color: white;
+    font-family: inherit;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.form-group select option {
+    background: #4f46e5;
+    color: white;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.btn-submit {
+    width: 100%;
+    background: white;
+    color: #4f46e5;
+    border: none;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: #f9fafb;
+    transform: translateY(-2px);
+}
+
+/* CTA Buttons */
+.cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.btn-whatsapp-large,
+.btn-instagram-large {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.btn-whatsapp-large {
+    background: #10b981;
+    color: white;
+}
+
+.btn-whatsapp-large:hover {
+    background: #059669;
+    transform: translateY(-3px);
+}
+
+.btn-instagram-large {
+    background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+    color: white;
+}
+
+.btn-instagram-large:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(131, 58, 180, 0.4);
+}
+
+/* Footer */
+.footer {
+    background: #1f2937;
+    color: white;
+    padding: 3rem 0 1rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-brand h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #4f46e5;
+}
+
+.footer-brand p {
+    color: #9ca3af;
+    line-height: 1.6;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-contact-items {
+    margin-bottom: 1.5rem;
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #9ca3af;
+    background: none;
+    border: none;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: right;
+    width: 100%;
+}
+
+.footer-contact-item:hover {
+    color: white;
+}
+
+.social-buttons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.social-btn.whatsapp-social {
+    background: #10b981;
+    color: white;
+}
+
+.social-btn.whatsapp-social:hover {
+    background: #059669;
+}
+
+.social-btn.instagram-social {
+    background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+    color: white;
+}
+
+.social-btn.instagram-social:hover {
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    border-top: 1px solid #374151;
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-bottom p {
+    color: #9ca3af;
+    font-size: 0.875rem;
+}
+
+.footer-love {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.footer-love i {
+    color: #ef4444;
+}
+
+/* Back to Top */
+.back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    width: 50px;
+    height: 50px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: #4338ca;
+    transform: translateY(-3px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4f46e5;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4338ca;
+}
+
+/* Selection */
+::selection {
+    background-color: #4f46e5;
+    color: white;
+}
+
+::-moz-selection {
+    background-color: #4f46e5;
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-desktop,
+    .contact-buttons {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .mobile-nav {
+        display: block;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-badge {
+        margin-left: 0;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-whatsapp-large,
+    .btn-instagram-large {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .back-to-top {
+        bottom: 1rem;
+        left: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-tagline {
+        font-size: 1.25rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .hero-buttons {
+        gap: 0.75rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Success/Error States */
+.success-message {
+    background: #10b981;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.error-message {
+    background: #ef4444;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <h1>design_space</h1>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">
+                    <a href="#home" class="nav-link">الرئيسية</a>
+                    <a href="#services" class="nav-link">الخدمات</a>
+                    <a href="#portfolio" class="nav-link">الأعمال</a>
+                    <a href="#contact" class="nav-link">التواصل</a>
+                </nav>
+
+                <!-- Contact Buttons -->
+                <div class="contact-buttons">
+                    <button id="whatsapp-btn" class="btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        واتساب
+                    </button>
+                    <button id="instagram-btn" class="btn-instagram">
+                        <i class="fab fa-instagram"></i>
+                        انستغرام
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="mobile-menu">
+                    <button id="menu-toggle" class="menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <nav id="mobile-nav" class="mobile-nav">
+        <div class="mobile-nav-content">
+            <a href="#home" class="mobile-nav-link">الرئيسية</a>
+            <a href="#services" class="mobile-nav-link">الخدمات</a>
+            <a href="#portfolio" class="mobile-nav-link">الأعمال</a>
+            <a href="#contact" class="mobile-nav-link">التواصل</a>
+            <div class="mobile-contact-buttons">
+                <button class="btn-whatsapp mobile-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    واتساب
+                </button>
+                <button class="btn-instagram mobile-instagram">
+                    <i class="fab fa-instagram"></i>
+                    انستغرام
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fas fa-sparkles"></i>
+                        <span>مصممة جرافيك</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        مرحباً بكم في
+                        <span class="gradient-text">design_space</span>
+                    </h1>
+                    
+                    <p class="hero-tagline">تصاميم إبداعية تحكي قصتك</p>
+                    
+                    <p class="hero-description">
+                        مرحباً! أنا طالبة جرافيك ديزاين متخرجة حديثاً، أقدم تصاميم احترافية ومبتكرة 
+                        تلبي احتياجاتك وتعكس رؤيتك بأسلوب عصري وجذاب.
+                    </p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#portfolio" class="btn-primary">
+                            شاهد أعمالي
+                            <i class="fas fa-arrow-down"></i>
+                        </a>
+                        <a href="#contact" class="btn-secondary">
+                            تواصل معي
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="design-showcase">
+                        <div class="color-grid">
+                            <div class="color-box color-1"></div>
+                            <div class="color-box color-2"></div>
+                            <div class="color-box color-3"></div>
+                            <div class="color-box color-4"></div>
+                        </div>
+                        <div class="showcase-text">
+                            <h3>تصاميم إبداعية</h3>
+                            <p>أفكار مبتكرة</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Background decorations -->
+                    <div class="decoration decoration-1"></div>
+                    <div class="decoration decoration-2"></div>
+                    <div class="decoration decoration-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">خدماتي</h2>
+                <p class="section-description">
+                    أقدم مجموعة متنوعة من خدمات التصميم لتلبية احتياجاتك
+                </p>
+            </div>
+
+            <div id="services-grid" class="services-grid">
+                <!-- Services will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">معرض أعمالي</h2>
+                <p class="section-description">
+                    مجموعة مختارة من أفضل أعمالي في التصميم
+                </p>
+
+                <!-- Category Filter -->
+                <div id="category-filter" class="filter-buttons">
+                    <!-- Filter buttons will be loaded by JavaScript -->
+                </div>
+            </div>
+
+            <div id="portfolio-grid" class="portfolio-grid">
+                <!-- Portfolio items will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">آراء العملاء</h2>
+                <p class="section-description">
+                    ماذا يقول عملائي عن تجربتهم معي
+                </p>
+            </div>
+
+            <div id="testimonials-grid" class="testimonials-grid">
+                <!-- Testimonials will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">تواصل معي</h2>
+                <p class="section-description">
+                    هل لديك مشروع؟ دعنا نحوله إلى حقيقة!
+                </p>
+            </div>
+
+            <div class="contact-content">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h3>معلومات التواصل</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>واتساب</h4>
+                            <p>للرد السريع والاستفسارات</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>انستغرام</h4>
+                            <p>@design_space2024</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>أوقات العمل</h4>
+                            <p>السبت - الخميس: 9:00 ص - 6:00 م</p>
+                        </div>
+                    </div>
+
+                    <div class="why-choose">
+                        <h4>لماذا تختارني؟</h4>
+                        <ul>
+                            <li>• تصاميم احترافية ومبتكرة</li>
+                            <li>• تسليم في الوقت المحدد</li>
+                            <li>• أسعار منافسة</li>
+                            <li>• تعديلات مجانية</li>
+                            <li>• دعم مستمر بعد التسليم</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h3>أرسل رسالة</h3>
+                    
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" name="name" placeholder="اكتب اسمك" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="project">نوع المشروع</label>
+                            <select id="project" name="project" required>
+                                <option value="">اختر نوع المشروع</option>
+                                <option value="logo">تصميم شعار</option>
+                                <option value="identity">هوية بصرية</option>
+                                <option value="print">مطبوعات</option>
+                                <option value="social">سوشال ميديا</option>
+                                <option value="web">تصميم ويب</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">تفاصيل المشروع</label>
+                            <textarea id="message" name="message" rows="4" 
+                                placeholder="اكتب تفاصيل مشروعك هنا..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="cta-buttons">
+                <button class="btn-whatsapp-large contact-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    تواصل عبر واتساب
+                </button>
+                <button class="btn-instagram-large contact-instagram">
+                    <i class="fab fa-instagram"></i>
+                    تابعني على انستغرام
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <h3>design_space</h3>
+                    <p>تصاميم إبداعية تحكي قصتك</p>
+                    <p>تصاميم احترافية تحكي قصة علامتك التجارية</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#services">الخدمات</a></li>
+                        <li><a href="#portfolio">الأعمال</a></li>
+                        <li><a href="#contact">التواصل</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-contact">
+                    <h4>تواصل معي</h4>
+                    <div class="footer-contact-items">
+                        <button class="footer-contact-item footer-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                            واتساب
+                        </button>
+                        <button class="footer-contact-item footer-instagram">
+                            <i class="fab fa-instagram"></i>
+                            @design_space2024
+                        </button>
+                    </div>
+
+                    <!-- Social Buttons -->
+                    <div class="social-buttons">
+                        <button class="social-btn whatsapp-social">
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                        <button class="social-btn instagram-social">
+                            <i class="fab fa-instagram"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © 2025 design_space</p>
+                <p class="footer-love">
+                    صُمم بـ <i class="fas fa-heart"></i> للإبداع والتميز
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+// Load data from localStorage (لوحة التحكم) or use default values
+function loadSiteData() {
+    const savedData = localStorage.getItem('design_space_data');
+    if (savedData) {
+        const data = JSON.parse(savedData);
+        return {
+            brandName: data.content.brandName,
+            ownerName: data.content.ownerName,
+            tagline: data.content.tagline,
+            description: data.content.description,
+            whatsapp: data.contact.whatsapp,
+            instagram: data.contact.instagram,
+            services: data.services,
+            portfolio: data.portfolio,
+            testimonials: data.testimonials,
+            primaryColor: data.design.primaryColor,
+            secondaryColor: data.design.secondaryColor
+        };
+    }
+    
+    // Default data if no saved data
+    return {
+        brandName: "design_space",
+        ownerName: "مصممة جرافيك",
+        tagline: "تصاميم إبداعية تحكي قصتك",
+        description: "مرحباً! أنا طالبة جرافيك ديزاين متخرجة حديثاً، أقدم تصاميم احترافية ومبتكرة تلبي احتياجاتك وتعكس رؤيتك بأسلوب عصري وجذاب.",
+        whatsapp: "970123456789",
+        instagram: "design_space_official",
+  
+        services: [
+            {
+                id: 1,
+                title: "تصميم الهويات البصرية",
+                description: "لوغوهات وهويات تجارية كاملة",
+                price: "من 50$",
+                icon: "fas fa-palette"
+            },
+            {
+                id: 2,
+                title: "تصميم المطبوعات",
+                description: "كروت أعمال، بروشورات، فلايرز",
+                price: "من 25$",
+                icon: "fas fa-file-alt"
+            },
+            {
+                id: 3,
+                title: "تصميم السوشال ميديا",
+                description: "بوستات وقوالب انستغرام وفيسبوك",
+                price: "من 15$",
+                icon: "fab fa-instagram"
+            },
+            {
+                id: 4,
+                title: "تصميم الويب UI/UX",
+                description: "واجهات مواقع وتطبيقات",
+                price: "من 100$",
+                icon: "fas fa-desktop"
+            }
+        ],
+        portfolio: [
+            {
+                id: 1,
+                title: "هوية بصرية لمقهى عربي",
+                category: "Brand Identity",
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop",
+                description: "تصميم شعار وهوية كاملة لمقهى تراثي"
+            },
+            {
+                id: 2,
+                title: "تصميم منيو مطعم",
+                category: "Print Design",
+                image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop",
+                description: "تصميم منيو أنيق وعصري"
+            },
+            {
+                id: 3,
+                title: "بوستات سوشال ميديا",
+                category: "Social Media",
+                image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=300&fit=crop",
+                description: "حملة تسويقية على انستغرام"
+            },
+            {
+                id: 4,
+                title: "تصميم تطبيق جوال",
+                category: "UI/UX",
+                image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=300&fit=crop",
+                description: "واجهة تطبيق للتجارة الإلكترونية"
+            },
+            {
+                id: 5,
+                title: "كروت أعمال",
+                category: "Print Design", 
+                image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&h=300&fit=crop",
+                description: "تصميم كروت أعمال احترافية"
+            },
+            {
+                id: 6,
+                title: "تصميم بروشور",
+                category: "Print Design",
+                image: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=400&h=300&fit=crop",
+                description: "بروشور تعريفي لشركة تقنية"
+            }
+        ],
+        testimonials: [
+            {
+                id: 1,
+                name: "أحمد محمود",
+                role: "صاحب مقهى",
+                text: "تصميم رائع ومميز، ساعدني كثيراً في تطوير هوية مقهاي",
+                rating: 5
+            },
+            {
+                id: 2,
+                name: "فاطمة العلي",
+                role: "صاحبة مشروع",
+                text: "تعامل احترافي وتسليم في الوقت المحدد، أنصح بشدة",
+                rating: 5
+            },
+            {
+                id: 3,
+                name: "محمد الخوري",
+                role: "مطور تطبيقات",
+                text: "تصاميم UI/UX رائعة وسهلة التطبيق",
+                rating: 5
+            }
+        ]
+    };
+}
+
+// Load the data
+const portfolioData = loadSiteData();
+
+// DOM Elements
+const elements = {
+    mobileMenu: document.getElementById('mobile-nav'),
+    menuToggle: document.getElementById('menu-toggle'),
+    backToTop: document.getElementById('back-to-top'),
+    servicesGrid: document.getElementById('services-grid'),
+    categoryFilter: document.getElementById('category-filter'),
+    portfolioGrid: document.getElementById('portfolio-grid'),
+    testimonialsGrid: document.getElementById('testimonials-grid'),
+    contactForm: document.getElementById('contact-form')
+};
+
+// State
+let currentFilter = 'All';
+let isMenuOpen = false;
+
+// Initialize App
+document.addEventListener('DOMContentLoaded', function() {
+    initializeApp();
+    applyDataToWebsite();
+});
+
+function initializeApp() {
+    setupEventListeners();
+    renderServices();
+    renderPortfolio();
+    renderTestimonials();
+    setupScrollAnimations();
+    setupSmoothScroll();
+}
+
+// Apply data from localStorage to website elements
+function applyDataToWebsite() {
+    // Update brand name in header
+    const logoElement = document.querySelector('.logo h1');
+    if (logoElement) logoElement.textContent = portfolioData.brandName;
+    
+    // Update hero section
+    const brandTextElements = document.querySelectorAll('.gradient-text');
+    brandTextElements.forEach(el => el.textContent = portfolioData.brandName);
+    
+    const ownerNameElement = document.querySelector('.hero-badge span');
+    if (ownerNameElement) ownerNameElement.textContent = portfolioData.ownerName;
+    
+    const taglineElement = document.querySelector('.hero-tagline');
+    if (taglineElement) taglineElement.textContent = portfolioData.tagline;
+    
+    const descriptionElement = document.querySelector('.hero-description');
+    if (descriptionElement) descriptionElement.textContent = portfolioData.description;
+    
+    // Update footer brand name
+    const footerBrandElements = document.querySelectorAll('.footer-brand h3');
+    footerBrandElements.forEach(el => el.textContent = portfolioData.brandName);
+    
+    const footerTaglineElement = document.querySelector('.footer-brand p');
+    if (footerTaglineElement) footerTaglineElement.textContent = portfolioData.tagline;
+    
+    // Update contact info displays
+    const instagramDisplays = document.querySelectorAll('[href*="instagram"], .footer-contact-item:contains("@")');
+    instagramDisplays.forEach(el => {
+        if (el.textContent.includes('@')) {
+            el.textContent = el.textContent.replace(/@\w+/, `@${portfolioData.instagram}`);
+        }
+    });
+    
+    // Apply colors if available
+    if (portfolioData.primaryColor) {
+        applyColors();
+    }
+}
+
+// Apply custom colors
+function applyColors() {
+    const root = document.documentElement;
+    if (portfolioData.primaryColor) {
+        root.style.setProperty('--primary-color', portfolioData.primaryColor);
+    }
+    if (portfolioData.secondaryColor) {
+        root.style.setProperty('--secondary-color', portfolioData.secondaryColor);
+    }
+}
+
+// Event Listeners
+function setupEventListeners() {
+    // Mobile menu toggle
+    if (elements.menuToggle) {
+        elements.menuToggle.addEventListener('click', toggleMobileMenu);
+    }
+
+    // Contact buttons (WhatsApp & Instagram)
+    setupContactButtons();
+
+    // Back to top button
+    if (elements.backToTop) {
+        elements.backToTop.addEventListener('click', scrollToTop);
+    }
+
+    // Scroll events
+    window.addEventListener('scroll', handleScroll);
+
+    // Contact form
+    if (elements.contactForm) {
+        elements.contactForm.addEventListener('submit', handleContactForm);
+    }
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(e) {
+        if (isMenuOpen && !e.target.closest('.mobile-nav') && !e.target.closest('.menu-btn')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Mobile navigation links
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            closeMobileMenu();
+        });
+    });
+}
+
+// Mobile Menu Functions
+function toggleMobileMenu() {
+    isMenuOpen = !isMenuOpen;
+    if (isMenuOpen) {
+        openMobileMenu();
+    } else {
+        closeMobileMenu();
+    }
+}
+
+function openMobileMenu() {
+    elements.mobileMenu.classList.add('active');
+    elements.menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+    document.body.style.overflow = 'hidden';
+    isMenuOpen = true;
+}
+
+function closeMobileMenu() {
+    elements.mobileMenu.classList.remove('active');
+    elements.menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+    document.body.style.overflow = 'auto';
+    isMenuOpen = false;
+}
+
+// Contact Functions
+function setupContactButtons() {
+    // WhatsApp buttons
+    const whatsappButtons = document.querySelectorAll('#whatsapp-btn, .mobile-whatsapp, .contact-whatsapp, .footer-whatsapp, .whatsapp-social');
+    whatsappButtons.forEach(btn => {
+        btn.addEventListener('click', openWhatsApp);
+    });
+
+    // Instagram buttons  
+    const instagramButtons = document.querySelectorAll('#instagram-btn, .mobile-instagram, .contact-instagram, .footer-instagram, .instagram-social');
+    instagramButtons.forEach(btn => {
+        btn.addEventListener('click', openInstagram);
+    });
+}
+
+function openWhatsApp() {
+    const message = encodeURIComponent("مرحباً! أريد الاستفسار عن خدمات التصميم");
+    const url = `https://wa.me/${portfolioData.whatsapp}?text=${message}`;
+    window.open(url, '_blank');
+}
+
+function openInstagram() {
+    const url = `https://instagram.com/${portfolioData.instagram}`;
+    window.open(url, '_blank');
+}
+
+// Listen for changes from admin panel
+window.addEventListener('storage', function(e) {
+    if (e.key === 'design_space_data') {
+        // Reload data and update website
+        const portfolioData = loadSiteData();
+        applyDataToWebsite();
+        renderServices();
+        renderPortfolio();
+        renderTestimonials();
+        
+        console.log('🔄 تم تحديث البيانات من لوحة التحكم');
+    }
+});
+
+// Refresh data every few seconds to catch admin changes
+setInterval(function() {
+    const currentDataString = JSON.stringify(portfolioData);
+    const newData = loadSiteData();
+    const newDataString = JSON.stringify(newData);
+    
+    if (currentDataString !== newDataString) {
+        // Data has changed, update the website
+        Object.assign(portfolioData, newData);
+        applyDataToWebsite();
+        renderServices();
+        renderPortfolio();
+        renderTestimonials();
+        
+        console.log('✅ تم تحديث الموقع بالبيانات الجديدة');
+    }
+}, 3000); // Check every 3 seconds
+
+// Render Functions
+function renderServices() {
+    if (!elements.servicesGrid) return;
+
+    const servicesHTML = portfolioData.services.map(service => {
+        return `
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="${service.icon}"></i>
+                </div>
+                <h3>${service.title}</h3>
+                <p>${service.description}</p>
+                <div class="service-footer">
+                    <span class="service-price">${service.price}</span>
+                    <button class="btn-service" onclick="openWhatsApp()">اطلب الآن</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    elements.servicesGrid.innerHTML = servicesHTML;
+}
+
+function renderPortfolio() {
+    if (!elements.portfolioGrid || !elements.categoryFilter) return;
+
+    // Render filter buttons
+    const categories = ['All', ...new Set(portfolioData.portfolio.map(item => item.category))];
+    const filterHTML = categories.map(category => {
+        const displayName = category === 'All' ? 'الكل' : category;
+        const activeClass = category === currentFilter ? 'active' : '';
+        return `
+            <button class="filter-btn ${activeClass}" onclick="filterPortfolio('${category}')">
+                ${displayName}
+            </button>
+        `;
+    }).join('');
+
+    elements.categoryFilter.innerHTML = filterHTML;
+
+    // Render portfolio items
+    renderPortfolioItems();
+}
+
+function renderPortfolioItems() {
+    const portfolioHTML = portfolioData.portfolio.map(item => {
+        const isVisible = currentFilter === 'All' || item.category === currentFilter;
+        const hiddenClass = isVisible ? '' : 'hidden';
+        
+        return `
+            <div class="portfolio-item fade-in ${hiddenClass}">
+                <div class="portfolio-image">
+                    <img src="${item.image}" alt="${item.title}" loading="lazy">
+                    <div class="portfolio-overlay">
+                        <button class="overlay-btn">
+                            <i class="fas fa-external-link-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="portfolio-content">
+                    <div class="portfolio-header">
+                        <h3 class="portfolio-title">${item.title}</h3>
+                        <span class="portfolio-category">${item.category}</span>
+                    </div>
+                    <p class="portfolio-description">${item.description}</p>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    elements.portfolioGrid.innerHTML = portfolioHTML;
+}
+
+function renderTestimonials() {
+    if (!elements.testimonialsGrid) return;
+
+    const testimonialsHTML = portfolioData.testimonials.map(testimonial => {
+        const stars = Array(testimonial.rating).fill('<i class="fas fa-star star"></i>').join('');
+        
+        return `
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-header">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="stars">${stars}</div>
+                </div>
+                <p class="testimonial-text">"${testimonial.text}"</p>
+                <div class="testimonial-author">
+                    <h4 class="author-name">${testimonial.name}</h4>
+                    <p class="author-role">${testimonial.role}</p>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    elements.testimonialsGrid.innerHTML = testimonialsHTML;
+}
+
+// Portfolio Filter Function
+function filterPortfolio(category) {
+    currentFilter = category;
+    
+    // Update active button
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Update portfolio display
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    portfolioItems.forEach(item => {
+        const itemCategory = item.querySelector('.portfolio-category').textContent;
+        
+        if (category === 'All' || itemCategory === category) {
+            item.classList.remove('hidden');
+        } else {
+            item.classList.add('hidden');
+        }
+    });
+}
+
+// Scroll Functions
+function handleScroll() {
+    const scrollY = window.scrollY;
+    
+    // Back to top button
+    if (scrollY > 300) {
+        elements.backToTop.classList.add('visible');
+    } else {
+        elements.backToTop.classList.remove('visible');
+    }
+    
+    // Header background on scroll
+    const header = document.getElementById('header');
+    if (scrollY > 100) {
+        header.style.background = 'rgba(255, 255, 255, 0.98)';
+        header.style.backdropFilter = 'blur(15px)';
+    } else {
+        header.style.background = 'rgba(255, 255, 255, 0.95)';
+        header.style.backdropFilter = 'blur(10px)';
+    }
+    
+    // Animate elements on scroll
+    animateOnScroll();
+}
+
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+function setupSmoothScroll() {
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                const offsetTop = target.offsetTop - 80; // Account for fixed header
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+}
+
+// Animation Functions
+function setupScrollAnimations() {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    // Observe all fade-in elements
+    document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+    });
+}
+
+function animateOnScroll() {
+    const elements = document.querySelectorAll('.fade-in');
+    
+    elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+            element.classList.add('visible');
+        }
+    });
+}
+
+// Form Handling
+function handleContactForm(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target);
+    const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        project: formData.get('project'),
+        message: formData.get('message')
+    };
+    
+    // Show loading state
+    const submitBtn = e.target.querySelector('.btn-submit');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'جاري الإرسال...';
+    submitBtn.disabled = true;
+    
+    // Simulate form submission
+    setTimeout(() => {
+        showSuccessMessage('تم إرسال رسالتك بنجاح! سأتواصل معك قريباً.');
+        e.target.reset();
+        
+        // Restore button
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+        
+        // Open WhatsApp with message
+        const whatsappMessage = `مرحباً! اسمي ${data.name}، أريد الاستفسار عن ${data.project}. ${data.message}`;
+        const encodedMessage = encodeURIComponent(whatsappMessage);
+        window.open(`https://wa.me/${portfolioData.whatsapp}?text=${encodedMessage}`, '_blank');
+        
+    }, 1000);
+}
+
+function showSuccessMessage(message) {
+    const existingMessage = document.querySelector('.success-message');
+    if (existingMessage) {
+        existingMessage.remove();
+    }
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'success-message';
+    messageDiv.textContent = message;
+    
+    elements.contactForm.insertBefore(messageDiv, elements.contactForm.firstChild);
+    
+    // Remove message after 5 seconds
+    setTimeout(() => {
+        messageDiv.remove();
+    }, 5000);
+}
+
+// Keyboard navigation support
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && isMenuOpen) {
+        closeMobileMenu();
+    }
+});
+
+// Export functions for global access
+window.filterPortfolio = filterPortfolio;
+window.openWhatsApp = openWhatsApp;
+window.openInstagram = openInstagram;
+
+// Console welcome message
+console.log(`
+🎨 مرحباً بك في موقع design_space!
+✨ تم تطوير هذا الموقع بتقنيات حديثة
+📱 متوافق مع جميع الأجهزة
+🚀 أداء محسّن للسرعة
+
+للتواصل: @${portfolioData.instagram}
+`);
+    </script>
+</body>
+</html>

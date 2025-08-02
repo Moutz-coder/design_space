@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - design_space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    direction: rtl;
+    padding: 20px;
+}
+
+.admin-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.admin-header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.admin-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.admin-header p {
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.admin-nav {
+    background: #f8fafc;
+    padding: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.nav-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.nav-btn {
+    background: white;
+    border: 2px solid #e5e7eb;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    border-color: #4f46e5;
+    color: #4f46e5;
+    background: #f0f4ff;
+}
+
+.admin-content {
+    padding: 2rem;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    font-family: 'Cairo', sans-serif;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.btn {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: 'Cairo', sans-serif;
+}
+
+.btn:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: #10b981;
+}
+
+.btn-success:hover {
+    background: #059669;
+}
+
+.btn-danger {
+    background: #ef4444;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+}
+
+.btn-secondary {
+    background: #6b7280;
+}
+
+.btn-secondary:hover {
+    background: #4b5563;
+}
+
+.card {
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.card h3 {
+    color: #1f2937;
+    margin-bottom: 1rem;
+}
+
+.success-message, .error-message {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.success-message {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.preview-box {
+    background: #f3f4f6;
+    border: 2px dashed #d1d5db;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.color-picker {
+    width: 60px;
+    height: 40px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.portfolio-item, .service-item, .testimonial-item {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.item-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.floating-save {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.floating-save:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.tab-content {
+    margin-top: 2rem;
+}
+
+.website-preview {
+    background: #1f2937;
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    text-align: center;
+}
+
+.website-preview a {
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.website-preview a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .admin-header h1 {
+        font-size: 2rem;
+    }
+    
+    .nav-buttons {
+        flex-direction: column;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-content {
+        padding: 1rem;
+    }
+}
+
+.help-tip {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.help-tip i {
+    margin-left: 0.5rem;
+    color: #3b82f6;
+}
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <div class="admin-header">
+            <h1><i class="fas fa-palette"></i> لوحة التحكم</h1>
+            <p>إدارة موقع design_space بسهولة</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="admin-nav">
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('overview')">
+                    <i class="fas fa-home"></i> نظرة عامة
+                </button>
+                <button class="nav-btn" onclick="showSection('contact')">
+                    <i class="fas fa-phone"></i> معلومات التواصل
+                </button>
+                <button class="nav-btn" onclick="showSection('content')">
+                    <i class="fas fa-edit"></i> النصوص الأساسية
+                </button>
+                <button class="nav-btn" onclick="showSection('services')">
+                    <i class="fas fa-briefcase"></i> الخدمات
+                </button>
+                <button class="nav-btn" onclick="showSection('portfolio')">
+                    <i class="fas fa-images"></i> معرض الأعمال
+                </button>
+                <button class="nav-btn" onclick="showSection('testimonials')">
+                    <i class="fas fa-star"></i> آراء العملاء
+                </button>
+                <button class="nav-btn" onclick="showSection('design')">
+                    <i class="fas fa-paint-brush"></i> التصميم والألوان
+                </button>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="admin-content">
+            <!-- Overview Section -->
+            <div id="overview" class="section active">
+                <h2>نظرة عامة على الموقع</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="services-count">4</div>
+                        <div>الخدمات المتاحة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="portfolio-count">6</div>
+                        <div>أعمال في المعرض</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="testimonials-count">3</div>
+                        <div>آراء العملاء</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div>جاهزية الموقع</div>
+                    </div>
+                </div>
+
+                <div class="website-preview">
+                    <h3><i class="fas fa-globe"></i> رابط الموقع</h3>
+                    <p>يمكنك زيارة موقعك من هنا:</p>
+                    <a href="index.html" target="_blank">🌐 زيارة الموقع</a>
+                </div>
+
+                <div class="help-tip">
+                    <i class="fas fa-info-circle"></i>
+                    استخدم الأزرار أعلاه للتنقل بين أقسام لوحة التحكم وتعديل محتوى موقعك بسهولة
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div id="contact" class="section">
+                <h2>معلومات التواصل</h2>
+                
+                <div class="help-tip">
+                    <i class="fas fa-info-circle"></i>
+                    هذه المعلومات ستظهر في كل أزرار التواصل على الموقع
+                </div>
+
+                <form id="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="whatsapp">رقم الواتساب</label>
+                            <input type="text" id="whatsapp" placeholder="مثال: 970123456789">
+                        </div>
+                        <div class="form-group">
+                            <label for="instagram">حساب الانستغرام</label>
+                            <input type="text" id="instagram" placeholder="مثال: design_space_official">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">
+                        <i class="fas fa-save"></i> حفظ التغييرات
+                    </button>
+                </form>
+            </div>
+
+            <!-- Content Section -->
+            <div id="content" class="section">
+                <h2>النصوص الأساسية</h2>
+                
+                <form id="content-form">
+                    <div class="form-group">
+                        <label for="brand-name">اسم العلامة التجارية</label>
+                        <input type="text" id="brand-name" placeholder="مثال: design_space">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="owner-name">اسمك أو وصفك المهني</label>
+                        <input type="text" id="owner-name" placeholder="مثال: مصممة جرافيك">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tagline">الشعار الرئيسي</label>
+                        <input type="text" id="tagline" placeholder="مثال: تصاميم إبداعية تحكي قصتك">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">الوصف التعريفي</label>
+                        <textarea id="description" rows="4" placeholder="اكتب وصفاً مختصراً عنك وعن خدماتك..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        <i class="fas fa-save"></i> حفظ التغييرات
+                    </button>
+                </form>
+            </div>
+
+            <!-- Services Section -->
+            <div id="services" class="section">
+                <h2>إدارة الخدمات</h2>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>إضافة خدمة جديدة</h3>
+                    </div>
+                    
+                    <form id="add-service-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="service-title">عنوان الخدمة</label>
+                                <input type="text" id="service-title" placeholder="مثال: تصميم الهويات البصرية">
+                            </div>
+                            <div class="form-group">
+                                <label for="service-price">السعر</label>
+                                <input type="text" id="service-price" placeholder="مثال: من 50$">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service-description">وصف الخدمة</label>
+                            <textarea id="service-description" rows="2" placeholder="وصف مختصر للخدمة..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service-icon">رمز الخدمة</label>
+                            <select id="service-icon">
+                                <option value="fas fa-palette">لوحة الألوان (للتصميم)</option>
+                                <option value="fas fa-file-alt">ملف (للمطبوعات)</option>
+                                <option value="fab fa-instagram">انستغرام (للسوشال ميديا)</option>
+                                <option value="fas fa-desktop">شاشة (للمواقع)</option>
+                                <option value="fas fa-pen">قلم (للكتابة)</option>
+                                <option value="fas fa-camera">كاميرا (للتصوير)</option>
+                                <option value="fas fa-video">فيديو (للمونتاج)</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn">
+                            <i class="fas fa-plus"></i> إضافة خدمة
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>الخدمات الحالية</h3>
+                    <div id="services-list">
+                        <!-- Services will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Section -->
+            <div id="portfolio" class="section">
+                <h2>إدارة معرض الأعمال</h2>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>إضافة عمل جديد</h3>
+                    </div>
+                    
+                    <form id="add-portfolio-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="portfolio-title">عنوان العمل</label>
+                                <input type="text" id="portfolio-title" placeholder="مثال: هوية بصرية لمقهى">
+                            </div>
+                            <div class="form-group">
+                                <label for="portfolio-category">الفئة</label>
+                                <select id="portfolio-category">
+                                    <option value="Brand Identity">Brand Identity</option>
+                                    <option value="Print Design">Print Design</option>
+                                    <option value="Social Media">Social Media</option>
+                                    <option value="UI/UX">UI/UX</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="portfolio-description">وصف العمل</label>
+                            <textarea id="portfolio-description" rows="2" placeholder="وصف مختصر للعمل..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="portfolio-image">رابط الصورة</label>
+                            <input type="url" id="portfolio-image" placeholder="https://example.com/image.jpg">
+                            <small style="color: #6b7280; margin-top: 0.5rem; display: block;">
+                                يمكنك استخدام صور من مواقع مثل Unsplash أو رفع الصورة على خدمة مثل Imgur
+                            </small>
+                        </div>
+                        
+                        <button type="submit" class="btn">
+                            <i class="fas fa-plus"></i> إضافة عمل
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>الأعمال الحالية</h3>
+                    <div id="portfolio-list">
+                        <!-- Portfolio items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials Section -->
+            <div id="testimonials" class="section">
+                <h2>إدارة آراء العملاء</h2>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>إضافة رأي جديد</h3>
+                    </div>
+                    
+                    <form id="add-testimonial-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="testimonial-name">اسم العميل</label>
+                                <input type="text" id="testimonial-name" placeholder="مثال: أحمد محمد">
+                            </div>
+                            <div class="form-group">
+                                <label for="testimonial-role">المهنة أو الشركة</label>
+                                <input type="text" id="testimonial-role" placeholder="مثال: صاحب مطعم">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="testimonial-text">نص الرأي</label>
+                            <textarea id="testimonial-text" rows="3" placeholder="اكتب رأي العميل هنا..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="testimonial-rating">التقييم</label>
+                            <select id="testimonial-rating">
+                                <option value="5">5 نجوم ⭐⭐⭐⭐⭐</option>
+                                <option value="4">4 نجوم ⭐⭐⭐⭐</option>
+                                <option value="3">3 نجوم ⭐⭐⭐</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn">
+                            <i class="fas fa-plus"></i> إضافة رأي
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>الآراء الحالية</h3>
+                    <div id="testimonials-list">
+                        <!-- Testimonials will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design Section -->
+            <div id="design" class="section">
+                <h2>التصميم والألوان</h2>
+                
+                <div class="help-tip">
+                    <i class="fas fa-info-circle"></i>
+                    يمكنك تخصيص ألوان الموقع لتناسب ذوقك وهويتك البصرية
+                </div>
+
+                <form id="design-form">
+                    <div class="card">
+                        <h3>الألوان الرئيسية</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="primary-color">اللون الأساسي</label>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <input type="color" id="primary-color" class="color-picker" value="#4f46e5">
+                                    <span>يستخدم في الأزرار والروابط</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="secondary-color">اللون الثانوي</label>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <input type="color" id="secondary-color" class="color-picker" value="#7c3aed">
+                                    <span>يستخدم في التدرجات</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        <i class="fas fa-palette"></i> تطبيق التصميم الجديد
+                    </button>
+                </form>
+
+                <div class="preview-box">
+                    <h4>معاينة الألوان</h4>
+                    <p>ستظهر هنا معاينة سريعة للألوان المختارة</p>
+                    <div id="color-preview" style="margin-top: 1rem;">
+                        <button class="btn" style="margin: 0.5rem;">زر تجريبي</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Save Button -->
+    <button class="floating-save" onclick="saveAllData()" title="حفظ جميع التغييرات">
+        <i class="fas fa-save"></i>
+    </button>
+
+    <script>
+// Default data structure
+let siteData = {
+    contact: {
+        whatsapp: "970123456789",
+        instagram: "design_space_official"
+    },
+    content: {
+        brandName: "design_space",
+        ownerName: "مصممة جرافيك", 
+        tagline: "تصاميم إبداعية تحكي قصتك",
+        description: "مرحباً! أنا طالبة جرافيك ديزاين متخرجة حديثاً، أقدم تصاميم احترافية ومبتكرة تلبي احتياجاتك وتعكس رؤيتك بأسلوب عصري وجذاب."
+    },
+    services: [
+        {
+            id: 1,
+            title: "تصميم الهويات البصرية",
+            description: "لوغوهات وهويات تجارية كاملة",
+            price: "من 50$",
+            icon: "fas fa-palette"
+        },
+        {
+            id: 2,
+            title: "تصميم المطبوعات",
+            description: "كروت أعمال، بروشورات، فلايرز",
+            price: "من 25$",
+            icon: "fas fa-file-alt"
+        },
+        {
+            id: 3,
+            title: "تصميم السوشال ميديا",
+            description: "بوستات وقوالب انستغرام وفيسبوك",
+            price: "من 15$",
+            icon: "fab fa-instagram"
+        },
+        {
+            id: 4,
+            title: "تصميم الويب UI/UX",
+            description: "واجهات مواقع وتطبيقات",
+            price: "من 100$",
+            icon: "fas fa-desktop"
+        }
+    ],
+    portfolio: [
+        {
+            id: 1,
+            title: "هوية بصرية لمقهى عربي",
+            category: "Brand Identity",
+            image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop",
+            description: "تصميم شعار وهوية كاملة لمقهى تراثي"
+        },
+        {
+            id: 2,
+            title: "تصميم منيو مطعم",
+            category: "Print Design", 
+            image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop",
+            description: "تصميم منيو أنيق وعصري"
+        },
+        {
+            id: 3,
+            title: "بوستات سوشال ميديا",
+            category: "Social Media",
+            image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=300&fit=crop",
+            description: "حملة تسويقية على انستغرام"
+        },
+        {
+            id: 4,
+            title: "تصميم تطبيق جوال",
+            category: "UI/UX",
+            image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=300&fit=crop",
+            description: "واجهة تطبيق للتجارة الإلكترونية"
+        },
+        {
+            id: 5,
+            title: "كروت أعمال",
+            category: "Print Design",
+            image: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&h=300&fit=crop",
+            description: "تصميم كروت أعمال احترافية"
+        },
+        {
+            id: 6,
+            title: "تصميم بروشور",
+            category: "Print Design",
+            image: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=400&h=300&fit=crop",
+            description: "بروشور تعريفي لشركة تقنية"
+        }
+    ],
+    testimonials: [
+        {
+            id: 1,
+            name: "أحمد محمود",
+            role: "صاحب مقهى",
+            text: "تصميم رائع ومميز، ساعدني كثيراً في تطوير هوية مقهاي",
+            rating: 5
+        },
+        {
+            id: 2,
+            name: "فاطمة العلي",
+            role: "صاحبة مشروع",
+            text: "تعامل احترافي وتسليم في الوقت المحدد، أنصح بشدة",
+            rating: 5
+        },
+        {
+            id: 3,
+            name: "محمد الخوري",
+            role: "مطور تطبيقات",
+            text: "تصاميم UI/UX رائعة وسهلة التطبيق",
+            rating: 5
+        }
+    ],
+    design: {
+        primaryColor: "#4f46e5",
+        secondaryColor: "#7c3aed"
+    }
+};
+
+// Load data from localStorage if available
+function loadData() {
+    const savedData = localStorage.getItem('design_space_data');
+    if (savedData) {
+        siteData = JSON.parse(savedData);
+    }
+    updateUI();
+    updateStats();
+}
+
+// Save data to localStorage and notify website
+function saveData() {
+    localStorage.setItem('design_space_data', JSON.stringify(siteData));
+    
+    // Notify the main website about the change
+    window.dispatchEvent(new StorageEvent('storage', {
+        key: 'design_space_data',
+        newValue: JSON.stringify(siteData)
+    }));
+    
+    showMessage('تم حفظ البيانات وتحديث الموقع بنجاح!', 'success');
+}
+
+// Save all data
+function saveAllData() {
+    saveData();
+    generateWebsiteFile();
+}
+
+// Show success/error messages
+function showMessage(message, type = 'success') {
+    // Remove existing messages
+    const existingMessages = document.querySelectorAll('.success-message, .error-message');
+    existingMessages.forEach(msg => msg.remove());
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.className = type === 'success' ? 'success-message' : 'error-message';
+    messageDiv.textContent = message;
+    messageDiv.style.position = 'fixed';
+    messageDiv.style.top = '20px';
+    messageDiv.style.right = '20px';
+    messageDiv.style.zIndex = '9999';
+    messageDiv.style.minWidth = '300px';
+    
+    document.body.appendChild(messageDiv);
+    
+    setTimeout(() => {
+        messageDiv.remove();
+    }, 3000);
+}
+
+// Show sections
+function showSection(sectionId) {
+    // Hide all sections
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+    });
+    
+    // Remove active class from nav buttons
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show selected section
+    document.getElementById(sectionId).classList.add('active');
+    
+    // Add active class to clicked button
+    event.target.classList.add('active');
+}
+
+// Update UI with current data
+function updateUI() {
+    // Contact info
+    document.getElementById('whatsapp').value = siteData.contact.whatsapp;
+    document.getElementById('instagram').value = siteData.contact.instagram;
+    
+    // Content
+    document.getElementById('brand-name').value = siteData.content.brandName;
+    document.getElementById('owner-name').value = siteData.content.ownerName;
+    document.getElementById('tagline').value = siteData.content.tagline;
+    document.getElementById('description').value = siteData.content.description;
+    
+    // Design
+    document.getElementById('primary-color').value = siteData.design.primaryColor;
+    document.getElementById('secondary-color').value = siteData.design.secondaryColor;
+    
+    // Lists
+    updateServicesList();
+    updatePortfolioList();
+    updateTestimonialsList();
+}
+
+// Update stats
+function updateStats() {
+    document.getElementById('services-count').textContent = siteData.services.length;
+    document.getElementById('portfolio-count').textContent = siteData.portfolio.length;
+    document.getElementById('testimonials-count').textContent = siteData.testimonials.length;
+}
+
+// Update services list
+function updateServicesList() {
+    const container = document.getElementById('services-list');
+    container.innerHTML = '';
+    
+    siteData.services.forEach((service, index) => {
+        const serviceDiv = document.createElement('div');
+        serviceDiv.className = 'service-item';
+        serviceDiv.innerHTML = `
+            <h4><i class="${service.icon}"></i> ${service.title}</h4>
+            <p><strong>السعر:</strong> ${service.price}</p>
+            <p>${service.description}</p>
+            <div class="item-actions">
+                <button class="btn btn-danger" onclick="deleteService(${index})">
+                    <i class="fas fa-trash"></i> حذف
+                </button>
+            </div>
+        `;
+        container.appendChild(serviceDiv);
+    });
+}
+
+// Update portfolio list
+function updatePortfolioList() {
+    const container = document.getElementById('portfolio-list');
+    container.innerHTML = '';
+    
+    siteData.portfolio.forEach((item, index) => {
+        const portfolioDiv = document.createElement('div');
+        portfolioDiv.className = 'portfolio-item';
+        portfolioDiv.innerHTML = `
+            <h4>${item.title}</h4>
+            <p><strong>الفئة:</strong> ${item.category}</p>
+            <p>${item.description}</p>
+            <img src="${item.image}" alt="${item.title}" style="width: 100px; height: 70px; object-fit: cover; border-radius: 5px; margin: 0.5rem 0;">
+            <div class="item-actions">
+                <button class="btn btn-danger" onclick="deletePortfolioItem(${index})">
+                    <i class="fas fa-trash"></i> حذف
+                </button>
+            </div>
+        `;
+        container.appendChild(portfolioDiv);
+    });
+}
+
+// Update testimonials list
+function updateTestimonialsList() {
+    const container = document.getElementById('testimonials-list');
+    container.innerHTML = '';
+    
+    siteData.testimonials.forEach((testimonial, index) => {
+        const testimonialDiv = document.createElement('div');
+        testimonialDiv.className = 'testimonial-item';
+        const stars = '⭐'.repeat(testimonial.rating);
+        testimonialDiv.innerHTML = `
+            <h4>${testimonial.name} - ${testimonial.role}</h4>
+            <p><strong>التقييم:</strong> ${stars}</p>
+            <p>"${testimonial.text}"</p>
+            <div class="item-actions">
+                <button class="btn btn-danger" onclick="deleteTestimonial(${index})">
+                    <i class="fas fa-trash"></i> حذف
+                </button>
+            </div>
+        `;
+        container.appendChild(testimonialDiv);
+    });
+}
+
+// Delete functions
+function deleteService(index) {
+    if (confirm('هل أنت متأكد من حذف هذه الخدمة؟')) {
+        siteData.services.splice(index, 1);
+        updateServicesList();
+        updateStats();
+    }
+}
+
+function deletePortfolioItem(index) {
+    if (confirm('هل أنت متأكد من حذف هذا العمل؟')) {
+        siteData.portfolio.splice(index, 1);
+        updatePortfolioList();
+        updateStats();
+    }
+}
+
+function deleteTestimonial(index) {
+    if (confirm('هل أنت متأكد من حذف هذا الرأي؟')) {
+        siteData.testimonials.splice(index, 1);
+        updateTestimonialsList();
+        updateStats();
+    }
+}
+
+// Generate website file with updated data
+function generateWebsiteFile() {
+    // This would generate the updated HTML file with new data
+    // For now, we'll just save to localStorage and show a message
+    showMessage('تم تحديث الموقع بنجاح! سيتم تطبيق التغييرات عند تحديث الصفحة.', 'success');
+}
+
+// Form handlers
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    siteData.contact.whatsapp = document.getElementById('whatsapp').value;
+    siteData.contact.instagram = document.getElementById('instagram').value;
+    saveData();
+});
+
+document.getElementById('content-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    siteData.content.brandName = document.getElementById('brand-name').value;
+    siteData.content.ownerName = document.getElementById('owner-name').value;
+    siteData.content.tagline = document.getElementById('tagline').value;
+    siteData.content.description = document.getElementById('description').value;
+    saveData();
+});
+
+document.getElementById('add-service-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const newService = {
+        id: Date.now(),
+        title: document.getElementById('service-title').value,
+        description: document.getElementById('service-description').value,
+        price: document.getElementById('service-price').value,
+        icon: document.getElementById('service-icon').value
+    };
+    
+    siteData.services.push(newService);
+    updateServicesList();
+    updateStats();
+    this.reset();
+    showMessage('تمت إضافة الخدمة بنجاح!', 'success');
+});
+
+document.getElementById('add-portfolio-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const newPortfolioItem = {
+        id: Date.now(),
+        title: document.getElementById('portfolio-title').value,
+        category: document.getElementById('portfolio-category').value,
+        description: document.getElementById('portfolio-description').value,
+        image: document.getElementById('portfolio-image').value
+    };
+    
+    siteData.portfolio.push(newPortfolioItem);
+    updatePortfolioList();
+    updateStats();
+    this.reset();
+    showMessage('تمت إضافة العمل بنجاح!', 'success');
+});
+
+document.getElementById('add-testimonial-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const newTestimonial = {
+        id: Date.now(),
+        name: document.getElementById('testimonial-name').value,
+        role: document.getElementById('testimonial-role').value,
+        text: document.getElementById('testimonial-text').value,
+        rating: parseInt(document.getElementById('testimonial-rating').value)
+    };
+    
+    siteData.testimonials.push(newTestimonial);
+    updateTestimonialsList();
+    updateStats();
+    this.reset();
+    showMessage('تمت إضافة الرأي بنجاح!', 'success');
+});
+
+document.getElementById('design-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    siteData.design.primaryColor = document.getElementById('primary-color').value;
+    siteData.design.secondaryColor = document.getElementById('secondary-color').value;
+    
+    // Update color preview
+    const preview = document.getElementById('color-preview');
+    const button = preview.querySelector('button');
+    button.style.background = siteData.design.primaryColor;
+    
+    saveData();
+});
+
+// Color preview update
+document.getElementById('primary-color').addEventListener('change', function() {
+    const preview = document.getElementById('color-preview');
+    const button = preview.querySelector('button');
+    button.style.background = this.value;
+});
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadData();
+    
+    // Set up color preview
+    const preview = document.getElementById('color-preview');
+    const button = preview.querySelector('button');
+    button.style.background = siteData.design.primaryColor;
+});
+
+console.log('🎨 لوحة التحكم جاهزة للاستخدام!');
+    </script>
+</body>
+</html>
